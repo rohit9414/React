@@ -1,0 +1,36 @@
+vite also used for bundler -> that means it compress the files in very small size for hosting on the server and it also convert jsx to react.createElement and create dist deployement folder for production ready.
+npm is known as node package manager but it's not official name ,  we call it in daily use  .
+in npm directory -> react, reactDOM and babel library are present .
+we use the command for react setup ->npm create vite@latest then step by step fill all the 
+In short: npm init gives you an empty starting point, while npm create vite@latest gives you a complete, ready-to-run frontend project.
+details like folder name ,react framework, javaScript language etc.then our folder structre get setup automatically.
+package.json -> basicalyy keep tracks of all the packages install . all istalled packages created under node_modules
+we can install packages using command npm install package_name ex npm react react -> then install react and its dependencies as well.
+dependencies means -> as we want to create react based project it created with help of dependencies like react, reactDom and babel.
+DevDependencies means ->(require during writing code) packages which require only development time is called DevDependencies like vite -> used to bundle react and reactDOM. and used to compile jsx to reat.createElement and also used to create compressed foler 'dist' which very small in size and we can easily depoye it on the server.example:vite etc. 
+Esbuild same as babel , vite has Esbuild which convert jsx code int o react.createElement. 
+version:19.2.0 -> where 19 -> represent major , 2-> represent minor and 0-> represent patch
+patch means-> if patche values changes some bugs are fixed   ex logical error number divided by zere.
+minor means-> when there is new method or function is created or added.
+major means->when there is existing method or funtion updated . note people avoid using major update because of new updates in the existing fucntion code may break or burst. 
+"^19.2.0"-> ^(carret symbol) means whtever the updates i am ready to accept. it accept till minor updates (minor and patch ) 
+~ means i will accept only patch updates.
+package-lock.json-> it actually note down all detail  of packages earlier  at what version they were working .
+when we have sent our project folder to other device and in that device we want to install packages then , before instalation it will go through the package.json and find all dependencies and for version it will go to package-lock.json for exact version.
+suppose we deleted package-lock.json then it will download using package.json
+if we are using jsx then we will to name our file as .jsx
+wherever we using react and reactDOM code then we will have to import them in that file.
+ex: import React from "react"
+    import ReactDOM from "react-dom/client" 
+in html script also write: type="module" src="./app.jsx" , module means we are using react and react ReactDOM module. 
+
+in script section of package.json : we write short hand script like "dev ":"vite"
+if type npm run dev in the terminal then it run the application.
+"build":"vite build" -> it make the project production ready.  
+
+when we create the folder structre using npm create vite@latest then in jsx file no need to import react library because we have already configure react in vite.config.js file ,you can go to see there.
+
+note : import {creatRoot} from "react-dom/cleint" that means we are calling creatRoot method from react-dom file using curly bracess , this  concept  is called object deconstruction.
+
+note: jex file name start with capital letter and its first method is default and every function name start with capital letter . 
+note : if you want to import non default function (named function) then you have to write inside curly bracess ex import {rohit,mohit} from 'App.jsx' where rohit and mohit are named function.

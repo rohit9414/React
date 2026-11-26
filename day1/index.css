@@ -1,0 +1,31 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+}
+
+h1 {
+  color: navy;
+}
+
+p {
+  color: #444;
+}
+
+#first{
+  display: block;
+  background-color: black;
+  color: white;
+  padding: 8px;
+  padding: 10px ;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+#second{
+     display:block;
+     background-color: orange;
+     color:white;
+     padding: 10px ;
+     border-radius: 10px;
+     margin-top: 10px;
+
+}
