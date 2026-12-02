@@ -1,122 +1,77 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// import {useEffect, useState} from 'react'
 
-function App() {
-  const [count, setCount] = useState(0)
 
-  return (
+// function App(){
+   
+//   const [users, setUsers] = useState([]);//here we using array because we are going to store multiple users in it.
+  
+//   async function getUsers(){
+//     const response = await fetch("https://api.github.com/users");
+//     const data = await response.json();
+//     setUsers(data);
+//     console.log("hello");
+//   }
+//   getUsers();
+
+
+//   return(
+//     <>
+//     <h1>GithubUsers</h1>
+//     <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center"}}>
+//       {
+//         users.map(user=>(
+//           <img key={user.id} src={user.avatar_url} style={{height:"100px",width:"100px",margin:"10px"}}/>
+//         ))
+//       }
+//     </div>
+//     </>
+//   )
+// }
+// export default App;
+
+// if we are using usestate hook in url or fetching data from api then we have to use useEffect hook because if we are not using useEffect hook then it will create infinite loop because when we are fetching data from api then it will re-render the component and again it will fetch the data from api and again it will re-render the component and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
+// lets understand how this infinite loop is created. first App() caled from main function then getUsers() is called from App() function then fetch data from api and setUsers(data) is called then it will re-render the component and again App() is called and again getUsers() is called and again fetch data from api and setUsers(data) is called and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
+
+// feacture of useeffect hook  to avoid infinite loop is that it will run only once when the component is mounted and it will not run again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
+// useeffect is a function which called only once , when we face peroblem where any function call repeatedly then we can use useeffect hook to avoid that problem. it will call only once when the component is updated. it will not call again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
+
+// we keep that function inside useEffect hook which we want to call only once when the component is created. so we have to keep getUsers() function inside useEffect hook to avoid infinite loop. so we have to use useEffect hook to avoid infinite loop.
+// structure of useEffect hook is that it takes two arguments first is a function and second is an array. the function will be called only once when the component is mounted and the array is used to specify the dependencies of the function. if any of the dependencies change then the function will be called again. if we want to call the function only once when the component is mounted then we have to pass an empty array as second argument. so we have to pass an empty array as second argument to useEffect hook to avoid infinite loop. if we want re-
+import {useEffect, useState} from 'react'
+
+
+function App(){
+   
+  const [users, setUsers] = useState([]);//here we using array because we are going to store multiple users in it.
+  const [name,setName]=useState("Rohit");
+  // syntax of useEffect hook : useEffect(function, [dependencies array]);
+  useEffect(()=>{
+          async function getUsers(){
+    const response = await fetch("https://api.github.com/users");
+    const data = await response.json();
+    setUsers(data);
+    console.log("hello");
+  }
+  getUsers();
+  
+  },[]);
+
+ function changevalue(e){
+    setName(e.target.value.toUpperCase());
+ }
+
+  return(
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+    <h1>GithubUsers</h1>
+    <input type="text" value={name} onChange={changevalue}></input>
+    <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center"}}>
+      {
+        users.map(user=>(
+          <img key={user.id} src={user.avatar_url} style={{height:"100px",width:"100px",margin:"10px"}}/>
+        ))
+      }
+    </div>
     </>
   )
 }
-
-export default App
+export default App;
