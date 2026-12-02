@@ -9,7 +9,7 @@ export function Rohit(){
   return (
     <>
     <h1> I am fine my dear friends </h1>
-    <h2>prepare yourself rohit chsnge yourself , prove yourself you are brialiant not dull men ,best of your luck </h2>
+    <h2>prepare yourself rohit change yourself , prove yourself you are brialiant not dull men ,best of your luck </h2>
     </>
   )
 }

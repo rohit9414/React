@@ -33,4 +33,8 @@ when we create the folder structre using npm create vite@latest then in jsx file
 note : import {creatRoot} from "react-dom/cleint" that means we are calling creatRoot method from react-dom file using curly bracess , this  concept  is called object deconstruction.
 
 note: jex file name start with capital letter and its first method is default and every function name start with capital letter . 
-note : if you want to import non default function (named function) then you have to write inside curly bracess ex import {rohit,mohit} from 'App.jsx' where rohit and mohit are named function.
+note : if you want to import non default function (named function) then you have to write inside curly bracess ex import {rohit,mohit} from 'App.jsx' where rohit and mohit are named function. 
+
+HOOKS CONCEPT:
+1. USESTATE HOOKS
+ 
