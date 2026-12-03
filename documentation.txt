@@ -44,3 +44,14 @@ HOOKS CONCEPT:
   USESTATE is the react HOOKS .
   initialValue is the initializer which initially initialize the variable with some value it called only creation or called only once.
   function of USESTATE ,update the variable with updated value wherever the variabel being used.
+
+  2. USEEFFECT HOOKS:
+    basically useeffect is used for fectching data from API or url .
+    if we are using usestate hook in url or fetching data from api then we have to use useEffect hook because if we are not using useEffect hook then it will create infinite loop because when we are fetching data from api then it will re-render the component and again it will fetch the data from api and again it will re-render the component and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
+// lets understand how this infinite loop is created. first App() caled from main function then getUsers() is called from App() function then fetch data from api and setUsers(data) is called then it will re-render the component and again App() is called and again getUsers() is called and again fetch data from api and setUsers(data) is called and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
+
+// feacture of useeffect hook  to avoid infinite loop is that it will run only once when the component is mounted and it will not run again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
+// useeffect is a function which called only once , when we face peroblem where any function call repeatedly then we can use useeffect hook to avoid that problem. it will call only once when the component is updated. it will not call again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
+
+// we keep that function inside useEffect hook which we want to call only once when the component is created. so we have to keep getUsers() function inside useEffect hook to avoid infinite loop. so we have to use useEffect hook to avoid infinite loop.
+// structure of useEffect hook is that it takes two arguments first is a function and second is an array. the function will be called only once when the component is mounted and the array is used to specify the dependencies of the function. if any of the dependencies change then the function will be called again. if we want to call the function only once when the component is mounted then we have to pass an empty array as second argument. so we have to pass an empty array as second argument to useEffect hook to avoid infinite loop. if we want to re-render function again then we have to pass data as data changed then it automatically call itself agin to uodate the ui.

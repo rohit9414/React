@@ -3,7 +3,7 @@
 
 // function App(){
    
-//   const [users, setUsers] = useState([]);//here we using array because we are going to store multiple users in it.
+//   const [users, setUsers] = useState([]);//here we are using array because we are going to store multiple users in it.
   
 //   async function getUsers(){
 //     const response = await fetch("https://api.github.com/users");
@@ -30,7 +30,7 @@
 // export default App;
 
 // if we are using usestate hook in url or fetching data from api then we have to use useEffect hook because if we are not using useEffect hook then it will create infinite loop because when we are fetching data from api then it will re-render the component and again it will fetch the data from api and again it will re-render the component and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
-// lets understand how this infinite loop is created. first App() caled from main function then getUsers() is called from App() function then fetch data from api and setUsers(data) is called then it will re-render the component and again App() is called and again getUsers() is called and again fetch data from api and setUsers(data) is called and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
+// lets understand how this infinite loop is created. first App() called from main function then getUsers() is called from App() function then fetch data from api and setUsers(data) is called then it will re-render the component and again App() is called and again getUsers() is called and again fetch data from api and setUsers(data) is called and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
 
 // feacture of useeffect hook  to avoid infinite loop is that it will run only once when the component is mounted and it will not run again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
 // useeffect is a function which called only once , when we face peroblem where any function call repeatedly then we can use useeffect hook to avoid that problem. it will call only once when the component is updated. it will not call again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
@@ -42,28 +42,21 @@ import {useEffect, useState} from 'react'
 
 function App(){
    
-  const [users, setUsers] = useState([]);//here we using array because we are going to store multiple users in it.
-  const [name,setName]=useState("Rohit");
-  // syntax of useEffect hook : useEffect(function, [dependencies array]);
-  useEffect(()=>{
-          async function getUsers(){
+  const [users, setUsers] = useState([]);//here we are using array because we are going to store multiple users in it.
+  
+  async function getUsers(){
     const response = await fetch("https://api.github.com/users");
     const data = await response.json();
     setUsers(data);
     console.log("hello");
   }
-  getUsers();
-  
-  },[]);
-
- function changevalue(e){
-    setName(e.target.value.toUpperCase());
- }
+  useEffect(() => {
+    getUsers();
+  }, []);
 
   return(
     <>
     <h1>GithubUsers</h1>
-    <input type="text" value={name} onChange={changevalue}></input>
     <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center"}}>
       {
         users.map(user=>(
