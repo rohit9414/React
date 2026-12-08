@@ -1,19 +1,20 @@
 vite also used for bundler -> that means it compress the files in very small size for hosting on the server and it also convert jsx to react.createElement and create dist deployement folder for production ready.
 npm is known as node package manager but it's not official name ,  we call it in daily use  .
-in npm directory -> react, reactDOM and babel library are present .
+in npm directory -> react, reactDOM and Esbuild library are present .
 we use the command for react setup ->npm create vite@latest then step by step fill all the the details.
 In short: npm init gives you an empty starting point, while npm create vite@latest gives you a complete, ready-to-run frontend project.
 details like folder name ,react framework, javaScript language etc.then our folder structre get setup automatically.
 package.json -> basicalyy keep tracks of all the packages install . all istalled packages created under node_modules
-we can install packages using command npm install package_name ex npm install react -> then install react and its dependencies as well.
-dependencies means -> as we want to create react based project it created with help of dependencies like react, reactDom and babel.
-DevDependencies means ->(require during writing code) packages which require only development time is called DevDependencies like vite -> used to bundle react and reactDOM. and used to compile jsx to reat.createElement and also used to create compressed foler 'dist' which very small in size and we can easily deploye it on the server example:vite etc. 
-Esbuild same as babel , vite has Esbuild which convert jsx code int o react.createElement. 
+we can install packages using command npm install package_name ex: npm install react -> then install react and its dependencies as well.
+dependencies means -> as we want to create react based project it created with help of dependencies like react, reactDom and Esbuild.
+DevDependencies means ->(require during writing code) packages which require only development time is called DevDependencies like vite -> used to bundle react and reactDOM. and(Esbuild) used to compile jsx to 
+react.createElement and also used to create compressed foler 'dist' which is very small in size and we can easily deploye it on the server example:vite etc. 
+Esbuild same as babel , vite has Esbuild which convert jsx code into react.createElement. 
 version:19.2.0 -> where 19 -> represent major , 2-> represent minor and 0-> represent patch
-patch means-> if patche values changes some bugs are fixed   ex logical error number divided by zere.
+patch means-> if patche values changes taht means some bugs are fixed ,ex logical error -> number divided by zere.
 minor means-> when there is new method or function is created or added.
 major means->when there is existing method or funtion updated . note people avoid using major update because of new updates in the existing fucntion code may break or burst. 
-"^19.2.0"-> ^(carret symbol) means whatever the updates i am ready to accept. it accept till minor updates (minor and patch ) 
+"^19.2.0"-> ^(carret symbol) means whatever the updates, i am ready to accept. it accept till minor updates (minor and patch ) 
 ~ means i will accept only patch updates.
 package-lock.json-> it actually note down all detail  of packages earlier  at what version they were working .
 when we have sent our project folder to other device and in that device we want to install packages then , before instalation it will go through the package.json and find all dependencies and for version it will go to package-lock.json for exact version.
@@ -25,7 +26,7 @@ ex: import React from "react"
 in html script also write: type="module" src="./app.jsx" , module means we are using react and react ReactDOM module. 
 
 in script section of package.json : we write short hand script like "dev ":"vite"
-if type npm run dev in the terminal then it run the application.
+if we type npm run dev in the terminal then it run the application.
 "build":"vite build" -> it create the project production ready ex dist folder.  
 
 when we create the folder structre using npm create vite@latest then in jsx file no need to import react library because we have already configure react in vite.config.js file ,you can go to see there.
@@ -37,21 +38,35 @@ note : if you want to import non-default function (named function) then you have
 
 HOOKS CONCEPT:
 1. USESTATE HOOKS:
-  syntax: datatype [variableName,functionName]=USESTATE(initialValue);
-  this USESTATE funtion return array of two value first variable and second funtion.
-  variableName is variable  basically store the current value.
+  syntax: datatype [variableName or data,functionName]=USESTATE(initialValue);
+  this USESTATE funtion return array of two value ,first variable and second funtion.
+  variableName is a variable which basically store the current value. data may be variable, object ,bool and array
   functionName is a function basically re-render the updated value of the variable.
   USESTATE is the react HOOKS .
-  initialValue is the initializer which initially initialize the variable with some value it called only creation or called only once.
+  initialValue is the initializer which initially initialize the variable with some value it is called only creation or called only once.
   function of USESTATE ,update the variable with updated value wherever the variabel being used.
 
-  2. USEEFFECT HOOKS:
+  2.USEEFFECT HOOKS:
     basically useeffect is used for fectching data from API or url .
     if we are using usestate hook in url or fetching data from api then we have to use useEffect hook because if we are not using useEffect hook then it will create infinite loop because when we are fetching data from api then it will re-render the component and again it will fetch the data from api and again it will re-render the component and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
-// lets understand how this infinite loop is created. first App() caled from main function then getUsers() is called from App() function then fetch data from api and setUsers(data) is called then it will re-render the component and again App() is called and again getUsers() is called and again fetch data from api and setUsers(data) is called and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
-
+// lets understand how this infinite loop is created. first App() called from main function then getUsers() is called from App() function then fetch data from api and setUsers(data) is called then it will re-render the component and again App() is called and again getUsers() is called and again fetch data from api and setUsers(data) is called and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
+//note : useeffect run at last that means after running all code then useffect run .  
 // feacture of useeffect hook  to avoid infinite loop is that it will run only once when the component is mounted and it will not run again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
 // useeffect is a function which called only once , when we face peroblem where any function call repeatedly then we can use useeffect hook to avoid that problem. it will call only once when the component is updated. it will not call again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
 
-// we keep that function inside useEffect hook which we want to call only once when the component is created. so we have to keep getUsers() function inside useEffect hook to avoid infinite loop. so we have to use useEffect hook to avoid infinite loop.
-// structure of useEffect hook is that it takes two arguments first is a function and second is an array. the function will be called only once when the component is mounted and the array is used to specify the dependencies of the function. if any of the dependencies change then the function will be called again. if we want to call the function only once when the component is mounted then we have to pass an empty array as second argument. so we have to pass an empty array as second argument to useEffect hook to avoid infinite loop. if we want to re-render function again then we have to pass data as data changed then it automatically call itself agin to uodate the ui.
+// we keep that function inside useEffect hook which we want to call only once when the component is created. so we have to keep getUsers() function call inside useEffect hook to avoid infinite loop. so we have to use useEffect hook to avoid infinite loop.
+// structure of useEffect hook is that it takes two arguments first is a function and second is an array. the function will be called only once when the component is mounted and the array is used to specify the dependencies of the function. if any of the dependencies change then the function will be called again. if we want to call the function only once when the component is mounted then we have to pass an empty array as second argument. so we have to pass an empty array as second argument to useEffect hook to avoid infinite loop. if we want to re-render function again then we have to pass data as data changed then it automatically call itself again to update the ui.
+
+React.memo: used to avoid re-render same thing again and again untill there is new change .
+if props get changed then React.memo re-render agian ohterwise not.
+it campare the new props with older props if there is change in the props then it run otherwise it gives the same result .
+syntax : let objectName = React.memo(function)
+
+useMemo is similar to useEffect it memorize the earlier state ,it changes when dependencies array changed otherwise  kepp reamain same.useMemo remember the the value based on reference like object.
+example. : suppose you are passing a object to another function ,you know object created based on reference , in every function call refernce get changed then the function receiving argumemnt treated that object differently , before passing the object write in useMemo then it remeber the object untill somthing changed in it.
+difference between useMemo and useEffect : useEffect run at last means it runs when all componenet of the file get executed ,it basically used for api and url fetching.
+while useMemo run in normal as in sequence it is mainly used for avoiding repeatetive task ,it basically remember the last state ,it run again only when its dependency get changed. 
+ 
+useCallback basically remember the function ,it takes function and ,dependencies array too.
+its syntax is useCallback(function,[]) .it avoid to re-run the same function again unneccessary , it re-run when dependencies value changed. 
+useCallback is used store the same function ,object or we can say that it store the non-primitive data types based on reference to avoid re-rendering again and again . 
