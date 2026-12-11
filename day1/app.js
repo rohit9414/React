@@ -22,7 +22,7 @@ function Footer( prop ){//prop passed as object, prop ={
      return (
           <>
           <span id="first">you guies contact us on phone no 8810409459 {prop.person.age >= 18 ? "you are an adult, you can vote" : "you are under 18, you can't vote"} {prop.person.name}</span>
-          <span id="second">you guies emial us on rohit6201164441@gmail.com</span>
+          <span id="second">you guies email us on rohit6201164441@gmail.com</span>
           </>
      )
 }

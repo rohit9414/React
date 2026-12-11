@@ -62,12 +62,12 @@ if props get changed then React.memo re-render agian ohterwise not.
 it campare the new props with older props if there is change in the props then it run otherwise it gives the same result .
 syntax : let objectName = React.memo(function)
 
-useMemo is similar to useEffect it memorize the earlier state ,it changes when dependencies array changed otherwise  kepp reamain same.useMemo remember the the value based on reference like object.
+useMemo is similar to useEffect it memorize the earlier state ,it changes when dependencies array changed otherwise kepp remain same. useMemo remember the the value based on reference like object.
 example. : suppose you are passing a object to another function ,you know object created based on reference , in every function call refernce get changed then the function receiving argumemnt treated that object differently , before passing the object write in useMemo then it remeber the object untill somthing changed in it.
 difference between useMemo and useEffect : useEffect run at last means it runs when all componenet of the file get executed ,it basically used for api and url fetching.
 while useMemo run in normal as in sequence it is mainly used for avoiding repeatetive task ,it basically remember the last state ,it run again only when its dependency get changed. 
  
 useCallback basically remember the function ,it takes function and ,dependencies array too.
 its syntax is useCallback(function,[]) .it avoid to re-run the same function again unneccessary , it re-run when dependencies value changed. 
-useCallback is used store the same function ,object or we can say that it store the non-primitive data types based on reference to avoid re-rendering again and again . 
+useCallback is used to store the same function ,object or we can say that it store the non-primitive data types based on reference to avoid re-rendering again and again . 
 

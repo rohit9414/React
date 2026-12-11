@@ -23,7 +23,7 @@ import { useRef, useState } from "react";
 // }
 // export default Login;
 
-// using useRef : it gives power to dom to handle in dom directly , that means if dom directly handle this then no requiremnet of rendering ,if it is handled by react then it rendered it for showing on ui ,but we give it to Dom directly to handle it there directly , and we acess the value through useRef. this way we can avoid re-rendring at each input.
+// using useRef : it gives power to dom to handle in dom directly , that means if dom directly handle this then no requiremnet of rendering ,if it is handled by react then it rendered it for showing on ui ,but we give it to Dom directly to handle it there directly, and we acess the value through useRef. this way we can avoid re-rendring at each input.
  
 function Login(){
      const emailRef=useRef(null);
