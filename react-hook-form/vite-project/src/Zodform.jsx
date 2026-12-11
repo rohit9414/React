@@ -12,7 +12,7 @@ import {zodResolver} from '@hookform/resolvers/zod'//zodResolver basically used 
 const formshema=z.object({
      name: z.coerce.string().min(5,"minimum length should be 5").max(20,"maximum length should be 20"),
      age : z.coerce.number().min(10,"minimum age should be 10").max(80,"maximum age should be 80"),
-     // as it is handled by browser ,as we submit then whatever data we entered, it taken as string but here we we used age as number data type.for this we have to apply type casting on age
+     // as it is handled by browser ,as we submit then whatever data we entered, it taken as string but here we used age as number data type.for this we have to apply type casting on age
      // The browser gives you the input value as a string, even when the input type is number. 
      // z.coerce.number()->Converts string into number->25 (Number)
      password : z.coerce.string().min(6,"minimum length should be 6").max(20,"maximum length should be 20")
@@ -37,7 +37,7 @@ function Zodform(){// this form is handled by the browser.
      return(
           <>
             <form onSubmit={handleSubmit(submitForm)}>  
-               //register create in key-value pair.
+               //register create data in key-value pair.
                <div>
                     <label htmlFor="first"> Name:</label>
                     <input id="first" {...register("name",{required:"Name can't be empty"})}></input>

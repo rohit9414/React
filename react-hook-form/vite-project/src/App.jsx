@@ -27,8 +27,8 @@ function App(){
     </>
   )
 }export default App;
-//problem: without using react hook form it re-render at each char input . also difficult to validate password, age,and difficult to handle error.so these all handled by react hook form .
+//problem: without using react-hook-form it re-render at each char input . also difficult to validate password, age,and difficult to handle error.so these all handled by react hook form .
 
 //how to install react hook form :
 // type command in the terminal : npm install react-hook-form
-// after installing react-hook-form we can use it to craete login form. 
+// after installing react-hook-form , we can use it to craete login form. 

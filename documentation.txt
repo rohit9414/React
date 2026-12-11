@@ -70,3 +70,4 @@ while useMemo run in normal as in sequence it is mainly used for avoiding repeat
 useCallback basically remember the function ,it takes function and ,dependencies array too.
 its syntax is useCallback(function,[]) .it avoid to re-run the same function again unneccessary , it re-run when dependencies value changed. 
 useCallback is used store the same function ,object or we can say that it store the non-primitive data types based on reference to avoid re-rendering again and again . 
+

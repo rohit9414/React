@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-// withuot useRef : without useRef on every typing Login function get rendered 
+// withuot useRef : without useRef on every typing ,Login function get rendered 
 // function Login(){
 //      const [email,setEmail]=useState("");
 //      const [pass,setPass]=useState("");
@@ -9,7 +9,7 @@ import { useRef, useState } from "react";
 //           console.log(pass);
           
 //      }
-//      console.log("Rendedr");
+//      console.log("Rendeder");
 //      return(
 //           <>
 //           <h1>Login form</h1>

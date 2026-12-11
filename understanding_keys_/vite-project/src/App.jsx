@@ -4,7 +4,7 @@ function App(){
   const [item,setItem]= useState(["Apple","Orang","Banana"]);
 
   function increament(){
-    setItem(["Mango",...item]);
+    setItem(["Mango",...item]);// here we are using spread operator to open the all element of item and put it into new array to keep the mango in front.
   }
 
   return (

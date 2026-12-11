@@ -3,10 +3,10 @@ import {useForm} from "react-hook-form"
 function Form(){
       function submitForm(data){//handleSubmit passess  all the data .submitForm function is defined here by user.
          console.log(data);
-      }
+          }
      const {register,handleSubmit,formState:{errors}}=useForm();//handleSubmit from-hook-builtin function. 
      // register used to create differnt field like name, password,and age etc
-     //while handleSubmit is function which takes a callback function  
+     //while handleSubmit is function which takes a callback function  .formState used to handle errors.
      return(
           <>
             <form onSubmit={handleSubmit(submitForm)}>  
@@ -40,5 +40,5 @@ function Form(){
           </>
      )
 }
-//validation in the same place leave bad user experience so we use jod-validation.we uses jod-validation many places not only from validation. for better understanding you can read documentation.
+//validation in the same place leave bad user experience so we use jod-validation.validation on same place make code complexity. we uses jod-validation many places not only for form validation. for better understanding you can read documentation.
 export default Form;

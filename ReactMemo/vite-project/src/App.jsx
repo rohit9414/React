@@ -13,7 +13,7 @@ function App(){
 
   const obj=useMemo(()=>{//it stores the object in memory and returns the same object instance between re-renders. It will only re-create the object if the dependencies of the object have changed. If the dependencies have not changed, it will return the previous created object.
     return {name:"Rohit",age:23}
-  },[])//we wraping inside useMemo because inevery function call the object reference will be different and due to which the Post component will re-render even if the props have not changed.React.memo work is rendering the component only if the props have changed. So, we are using useMemo to store the object in memory and return the same object instance between re-renders. It will only re-create the object if the dependencies of the object have changed. If the dependencies have not changed, it will return the previous created object.
+  },[])//we wraping inside useMemo because in every function call the object reference will be different and due to which the Post component will re-render even if the props have not changed.React.memo work is rendering the component only if the props have changed. So, we are using useMemo to store the object in memory and return the same object instance between re-renders. It will only re-create the object if the dependencies of the object have changed. If the dependencies have not changed, it will return the previous created object.
  
   const prime=useMemo(()=>{
     let count=0;
@@ -32,7 +32,7 @@ function App(){
               }
               return count;
 },[number])
-// on using useMemo, the prime number calculation will only re-run if the number state has changed. If the number state has not changed, it will return the previous calculated output. This will help us to avoid unnecessary re-calculation of prime numbers and improve the performance of our application.
+// on using useMemo, the prime number calculation will only re-run if the number state has changed. If the number state has not changed, it will return the previous calculated output. This will help us to avoid unnecessary re-calculation of prime numbers and improve the performance of our application. it actually store the result , it send the same result untill dependency changes this way we avoid re-calculation and saves time and effort from processing. 
   const totalPrime=prime;
   console.log("app");
    

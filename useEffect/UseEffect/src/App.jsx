@@ -7,7 +7,7 @@
   
 //   async function getUsers(){
 //     const response = await fetch("https://api.github.com/users");
-//     const data = await response.json();
+//     const data = await response.json();//.json convert the json file into javascript object.
 //     setUsers(data);
 //     console.log("hello");
 //   }
@@ -43,7 +43,7 @@ import {useEffect, useState} from 'react'
 function App(){
    
   const [users, setUsers] = useState([]);//here we are using array because we are going to store multiple users in it.
-  const [count, setCount] = useState(30);//here we are using count to check how many times the component is re-rendered. if we are not using useEffect hook then it will re-render the component infinite times and count will be infinite. so to avoid this infinite loop we have to use useEffect hook.
+  const [count, setCount] = useState(30);//here we are using count for how many users we want to get access .
   
   async function getUsers(){
     const response = await fetch(`https://api.github.com/users?per_page=${count}`);

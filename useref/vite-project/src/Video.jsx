@@ -1,8 +1,8 @@
 import {useRef} from 'react'
 function Video(){
-     const videoRef=useRef(null);
+     const videoRef=useRef(null);// videoRef take the control of video
      function handleStop(){
-      videoRef.current.play();
+      videoRef.current.play();// play used to paly th video.
      }
      function handlePause(){
           videoRef.current.pause();

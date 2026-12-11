@@ -3,7 +3,7 @@ function Clock(){
      const [show,setShow]=useState(true);
      const [time,setTime]=useState(new Date().toLocaleTimeString());
 
-    useEffect(() => {
+    useEffect(() => {// useEffect only return function or null.
     const intervalId = setInterval(() => {
     setTime(new Date().toLocaleTimeString());
     console.log("Hi");

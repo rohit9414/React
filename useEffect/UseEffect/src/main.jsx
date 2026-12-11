@@ -6,9 +6,7 @@ import Clock from './clock.jsx'
 
 createRoot(document.getElementById('root')).render(
  
-    <StrictMode>
-      <Clock /> 
-    </StrictMode>
+    <App></App>
     
   
 )
