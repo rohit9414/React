@@ -7,8 +7,7 @@ details like folder name ,react framework, javaScript language etc.then our fold
 package.json -> basicalyy keep tracks of all the packages install . all istalled packages created under node_modules
 we can install packages using command npm install package_name ex: npm install react -> then install react and its dependencies as well.
 dependencies means -> as we want to create react based project it created with help of dependencies like react, reactDom and Esbuild.
-DevDependencies means ->(require during writing code) packages which require only development time is called DevDependencies like vite -> used to bundle react and reactDOM. and(Esbuild) used to compile jsx to 
-react.createElement and also used to create compressed foler 'dist' which is very small in size and we can easily deploye it on the server example:vite etc. 
+DevDependencies means ->(require during writing code) packages which require only development time is called DevDependencies like vite -> used to bundle react and reactDOM. and(Esbuild) used to compile jsx to react.createElement and also used to create compressed foler 'dist' which is very small in size and we can easily deploye it on the server example:vite etc. 
 Esbuild same as babel , vite has Esbuild which convert jsx code into react.createElement. 
 version:19.2.0 -> where 19 -> represent major , 2-> represent minor and 0-> represent patch
 patch means-> if patche values changes taht means some bugs are fixed ,ex logical error -> number divided by zere.
@@ -33,7 +32,7 @@ when we create the folder structre using npm create vite@latest then in jsx file
 
 note : import {creatRoot} from "react-dom/cleint" that means we are calling creatRoot method from react-dom file using curly bracess , this  concept  is called object deconstruction.
 
-note: jex file name start with capital letter and its first method is default and every function name start with capital letter . 
+note: jsx file name start with capital letter and its first method is default and every function name start with capital letter . 
 note : if you want to import non-default function (named function) then you have to write inside curly bracess ex import {rohit,mohit} from 'App.jsx' where rohit and mohit are named function. 
 
 HOOKS CONCEPT:
@@ -52,13 +51,13 @@ HOOKS CONCEPT:
 // lets understand how this infinite loop is created. first App() called from main function then getUsers() is called from App() function then fetch data from api and setUsers(data) is called then it will re-render the component and again App() is called and again getUsers() is called and again fetch data from api and setUsers(data) is called and this process will continue infinitely. so to avoid this infinite loop we have to use useEffect hook.
 //note : useeffect run at last that means after running all code then useffect run .  
 // feacture of useeffect hook  to avoid infinite loop is that it will run only once when the component is mounted and it will not run again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
-// useeffect is a function which called only once , when we face peroblem where any function call repeatedly then we can use useeffect hook to avoid that problem. it will call only once when the component is updated. it will not call again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
+// useeffect is a function which called only once , when we face problem where any function call repeatedly then we can use useeffect hook to avoid that problem. it will call only once when the component is updated. it will not call again when the component is re-rendered. so we have to use useEffect hook to avoid infinite loop.
 
 // we keep that function inside useEffect hook which we want to call only once when the component is created. so we have to keep getUsers() function call inside useEffect hook to avoid infinite loop. so we have to use useEffect hook to avoid infinite loop.
 // structure of useEffect hook is that it takes two arguments first is a function and second is an array. the function will be called only once when the component is mounted and the array is used to specify the dependencies of the function. if any of the dependencies change then the function will be called again. if we want to call the function only once when the component is mounted then we have to pass an empty array as second argument. so we have to pass an empty array as second argument to useEffect hook to avoid infinite loop. if we want to re-render function again then we have to pass data as data changed then it automatically call itself again to update the ui.
 
 React.memo: used to avoid re-render same thing again and again untill there is new change .
-if props get changed then React.memo re-render agian ohterwise not.
+if props get changed then React.memo re-render agian otherwise not.
 it campare the new props with older props if there is change in the props then it run otherwise it gives the same result .
 syntax : let objectName = React.memo(function)
 

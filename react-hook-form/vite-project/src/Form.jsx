@@ -40,5 +40,5 @@ function Form(){
           </>
      )
 }
-//validation in the same place leave bad user experience so we use jod-validation.validation on same place make code complexity. we uses jod-validation many places not only for form validation. for better understanding you can read documentation.
+//validation in the same place leave bad user experience ,code-complexity ,poor readability difficult to debug so we use jod-validation.validation on same place make code complexity. we uses jod-validation,we can use for many places not only for form validation. for better understanding you can read documentation.
 export default Form;

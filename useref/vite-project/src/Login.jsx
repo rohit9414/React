@@ -9,7 +9,7 @@ import { useRef, useState } from "react";
 //           console.log(pass);
           
 //      }
-//      console.log("Rendeder");
+//      console.log("Render");
 //      return(
 //           <>
 //           <h1>Login form</h1>

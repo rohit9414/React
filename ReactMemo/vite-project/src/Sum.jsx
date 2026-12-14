@@ -22,7 +22,7 @@
 //with React.memo:
 import React from "react";
 import { memo } from "react";
-const Sum=React.memo(
+const Sum=memo(
      ({number})=>{
             console.log("sum");
      let sum=0;

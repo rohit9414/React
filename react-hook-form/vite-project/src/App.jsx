@@ -31,4 +31,4 @@ function App(){
 
 //how to install react hook form :
 // type command in the terminal : npm install react-hook-form
-// after installing react-hook-form , we can use it to craete login form. 
+// after installing react-hook-form , we can use it to create login form. 

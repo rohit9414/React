@@ -18,7 +18,7 @@ const formshema=z.object({
      password : z.coerce.string().min(6,"minimum length should be 6").max(20,"maximum length should be 20")
 })
 
-// we have to connect or attach the schema with the form then we should require form-resolver 
+// we have to connect or attach the schema with the form then we require form-resolver 
 //first install: npm i @hookform/resolvers ,to use form-resolver 
 
 function Zodform(){// this form is handled by the browser.
