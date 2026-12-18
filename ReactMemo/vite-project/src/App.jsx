@@ -1,11 +1,11 @@
-import { useState,useMemo,useCallback } from 'react';
+import { useState,useMemo,useCallback } from 'react';//find in react builtin library.
 import Sum from './Sum.jsx';
 
-import Post, { Child } from './Post.jsx';
+import Post, { Child } from './Post.jsx';//find in current directory
 
 function App(){
-  const[count,setCount]=useState(0);
-  const[number,setNumber]=useState(10000);
+  const[count,setCount]=useState(0);    
+  const[number,setNumber]=useState(10000);                                 
   
   const handleClick=useCallback(()=>{
     console.log("button clicked");

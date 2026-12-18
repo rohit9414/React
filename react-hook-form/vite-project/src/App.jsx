@@ -1,6 +1,6 @@
 import { useState } from "react";
 function App(){
-  const [name,setName]=useState(" ");
+  const [name,setName]=useState("");
   const [age,setAge]=useState("");
   const [password,setPass]=useState("");
   function handleSubmit(e){

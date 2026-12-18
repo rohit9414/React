@@ -20,7 +20,7 @@
 //      export default Sum;
 
 //with React.memo:
-import React from "react";
+// import React from "react";
 import { memo } from "react";
 const Sum=memo(
      ({number})=>{
