@@ -6,7 +6,7 @@ import Clock from './clock.jsx'
 
 createRoot(document.getElementById('root')).render(
  
-    <App></App>
+   <Clock></Clock>
     
   
 )

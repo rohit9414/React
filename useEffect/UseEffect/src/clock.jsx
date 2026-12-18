@@ -3,7 +3,7 @@ function Clock(){
      const [show,setShow]=useState(true);
      const [time,setTime]=useState(new Date().toLocaleTimeString());
 
-    useEffect(() => {// useEffect only return function or null.
+    useEffect(() => {// useEffect only return callback function or null.
     const intervalId = setInterval(() => {
     setTime(new Date().toLocaleTimeString());
     console.log("Hi");
@@ -16,7 +16,7 @@ function Clock(){
     
      return(
          <>
-           <button onClick={() => setShow(!show)}>{show? "Hide" : "Show"}</button>
+         <button button onClick={() => setShow(!show)} > {show? "Hide" : "Show"} </button>
           {
             show&&<h1>clock:{time}</h1>//if show is true then it will return time otherwise it will return null.
           }
