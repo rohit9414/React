@@ -9,10 +9,13 @@ const Post=memo(({obj})=>{
      )
 })
 export default Post;
-function Child({onClick}){
 
+
+ const Child =memo(({onClick})=>{
+     console.log("hi");
      return (
-          <button  onClick={onClick}> Click me</button>
+          <button  onClick={onClick}> Child clicked</button>
      )
-}
+})
+
 export { Child };

@@ -42,11 +42,11 @@ function App(){
      <button onClick={()=>setCount(count+1)}>Increment</button>
      <h1>your current number :{number}</h1>
      <button onClick={()=>setNumber(number+100)}>Increment number</button>
-     <button>Total Prime Numbers : {totalPrime}</button> 
+     <p>Total Prime Numbers : {totalPrime}</p> 
      <Sum number={number}></Sum>
      <button onClick={handleClick}>Click me</button>
      <Post obj={obj}></Post>
-     <Child onClick={handleClick}> Child clicked</Child>
+     <Child onClick={handleClick}> </Child>
    </>
 
   )

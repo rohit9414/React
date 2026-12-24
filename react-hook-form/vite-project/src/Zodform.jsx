@@ -3,7 +3,7 @@ import {useForm} from "react-hook-form"
 
 import {z} from "zod"
 // to install Zodform : npm install zod,formshema is defind using zod
-// defining schema for  form . this schema used to validate the form. schema is defined with the help of zod. 
+// defining schema for form . this schema used to validate the form. schema is defined with the help of zod. 
 
 import {zodResolver} from '@hookform/resolvers/zod'//zodResolver basically used to attach the formschema with the zodform.
 

@@ -16,7 +16,7 @@ function Clock(){
     
      return(
          <>
-         <button button onClick={() => setShow(!show)} > {show? "Hide" : "Show"} </button>
+         <button  onClick={() => setShow(!show)} > {show? "Hide" : "Show"} </button>
           {
             show&&<h1>clock:{time}</h1>//if show is true then it will return time otherwise it will return null.
           }
